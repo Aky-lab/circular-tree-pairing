@@ -1,0 +1,968 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,xcolor}
+\definecolor{ink}{HTML}{174965}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Circular images and degree lists}\fancyhead[R]{\small Private draft \quad 1.0}\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks
+\title{\color{ink}\bfseries Spanning trees with prescribed edges or degrees under a circular edge permutation}
+\author{Akram Younso\\{\small Project director and contact}\\{\small\href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}}}
+\date{15 December 2026}
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\maketitle
+\begin{abstract}
+Fold the nonzero residues of a prime field up to sign and
+send a pair of ranks to its folded difference and sum. We classify
+complete bipartite graphs of minimum image rank and show that any
+two edges, or three disjoint edges with acyclic image, extend to a
+spanning tree with forest image. We also pair all positive degree
+lists on one side with those on the other by such trees. The proof
+of the latter assertion is a determinant identity for products of
+truncated polynomials. It also gives degree pairing for distinct
+edge sums. A separate determinant tests a prescribed tree shape.
+\end{abstract}
+
+\section*{Two ways of prescribing a tree}
+Write $[x]$ for the representative in $\{1,\ldots,n\}$ of a nonzero
+residue modulo the prime $2n+1$, up to sign. A pair of different ranks
+$i,j$ determines two possible folded distances, according as we give
+the ranks equal or opposite signs. The two distances themselves form
+an edge. Can one choose a spanning tree whose image edges are also a
+forest, while retaining some control over the original tree?
+
+We answer this question in two ways. Part I studies prescribed edges.
+We prove a rank inequality and classify its tight cases. We then
+apply matroid intersection, including a test for a full star with one
+additional prescribed edge. Part II prescribes degrees by a determinant
+identity valid over arbitrary fields. These are separate existence
+theorems. Neither supplies a specified abstract tree in general.
+
+\paragraph{Related work.}
+Postnikov's root-polytope triangulations already match the two sides'
+degree vectors~\cite[Theorem 12.9 and Example 12.10]{post}. Our
+determinant requires the witnessing trees to have independent product
+vectors. This can impose distinct sums or acyclicity after folding.
+The proof uses the classical Sylvester resultant and proves the
+required integral basis change explicitly. The conclusion about
+critical product spaces resembles the linear Vosper theorem of
+Bachoc, Serra and Z\'emor~\cite{vosper}. Here the ambient algebra
+has nilpotents. The argument will use its filtration and the
+specific differential operator associated to squared ranks.
+The extension at an arbitrary parent is related to the earlier
+signed extension of a graceful order~\cite{signed}. We spell out
+the weaker input needed here. We use circular distance modulo
+$2n+1$ throughout. This convention is important when comparing
+other notions of cyclic labeling.
+
+\part*{I. Edge prescriptions}
+Let $p=2n+1$ be prime. Ranks $1,\ldots,n$ identify the nonzero elements
+of $\mathbb F_p$ up to sign, with $[x]$ the representative. Use the
+edge permutation
+\begin{equation*}
+ \Phi(ij)=\{[i-j],[i+j]\},\qquad \Phi^2(ij)=\{[2i],[2j]\}.
+\end{equation*}
+For each rank $d$, the inverse images of all edges incident to $d$
+form the path
+\begin{equation*}
+ P_d=([d],[2d],\ldots,[nd]).
+\end{equation*}
+The square formula follows by adding and subtracting the
+two signed representatives, since exchanging signs merely permutes
+the folded answers. Doubling permutes the ranks, so $\Phi$ itself
+is a permutation. As $p$ is prime the multiples $d,2d,\ldots,nd$
+represent different ranks. Consecutive terms have $d$ as one image
+endpoint, accounting for all $n-1$ edges at $d$. Thus the
+images of a star at $i$ form $P_{[2i]}$.
+
+For disjoint nonempty rank sets $A,B$ of sizes $a,b$, put $s=a+b$.
+Call their complete bipartite edge set a rectangle. Its rank here is
+the largest number of its edges whose \textbf{images} under $\Phi$ form
+a forest. This is the ordinary graphic rank after applying $\Phi$.
+
+\textbf{Rank theorem.} Every rectangle has rank at least $s-1$. Suppose
+$a,b\ge2$.
+
+\par\noindent$\bullet$ For $s<n$, equality holds exactly when $A,B$ are the first $a$ and
+  last $b$ entries of some $P_d$, in either order of the parts.
+\par\noindent$\bullet$ For $s=n$ the image is always connected. It has a bridge exactly
+  for the same end segments.
+\par\noindent$\bullet$ In either case of end segments the image is connected on its $s$
+  incident vertices. Its only bridge is pendant and comes from the
+  two innermost members of the end segments.
+
+\textbf{Prescription theorem.} In any rectangle, any two distinct edges
+can be included in a spanning tree of the rectangle whose image is
+a forest. This is sharp even in full rectangles and even when the
+three prescribed edges and their images are both forests.
+
+\textbf{Example.} At $p=11$ take the ranks $1,2$ and $4,5$.
+The pairs $(1,4),(1,5),(2,4),(2,5)$ have images $(3,5),(4,5),
+(2,5),(3,4)$ respectively. Thus the image is a triangle with a
+pendant edge, of rank three. The ranks $1,2$ and $4,5$ occupy
+opposite ends of the natural order.
+
+For $s=n$ such a tree allows the circular extension
+at any parent. The two sides and two edges are prescribed. The rest
+of the tree shape remains free. Also, the image need not be increasing.
+Here is the implication in detail. A graceful order of an $n$-vertex
+tree uses $1,\ldots,n$ once each and all differences $1,\ldots,n-1$.
+Write $D=|i-j|$ and $S=[i+j]$. Both $i+j$ and $2n+1-i-j$
+are strictly greater than $D$. Thus if the image is an increasing
+tree toward $n$, each smaller endpoint appears once and the
+original order is graceful. Conversely distinct smaller endpoints
+give a directed path up to $n$ from every vertex, so the image
+is such a tree.
+
+For a general image tree, orient it away from the rank of the
+desired parent. Choose equal signs on the original endpoints
+when the image head is $D$ and opposite signs when it is $S$.
+These choices propagate consistently because the original graph
+is a tree. The signed residues are distinct even up to sign.
+Their folded edge distances are the heads and hence miss just
+the parent's rank. Attaching the new leaf at residue zero gives
+this last distance. This does not imply ordinary gracefulness.
+
+
+\section{The truncated multiplication space}
+
+Write $K=\mathbb F_p$, $L_j=K[t]/(t^j)$ and
+\begin{equation*}
+ u_i=\sum_{k=0}^{n-1}\frac{i^{2k}t^k}{(2k+1)!}\in L_n,\qquad
+ V_A=\operatorname{span}(u_i:i\in A).
+\end{equation*}
+A product of subspaces denotes the span of pairwise products. The
+rectangle rank is $\dim V_A V_B$. Indeed the first $n-1$ coefficients
+of $u_i u_j$ are the scaled incidence rows in
+the following precise sense. At $0\le k\le n-2$ the coefficient is
+\begin{equation*}
+ \frac{[i+j]^{2k+2}-[i-j]^{2k+2}}{2ij(2k+2)!}.
+\end{equation*}
+Indeed expand the two powers before folding. All denominators are
+units. The vectors $(t^2,t^4,\ldots,t^{2n-2})$ for $1\le t\le n$
+are affinely independent by the Vandermonde determinant on the squares.
+Their differences therefore represent the graphic matroid. To see the
+last assertion directly, a cycle sums to zero with appropriate signs,
+while in a forest any relation would have zero coefficient at a leaf
+and hence on its incident edge. Continue by deletion.
+In particular the first $n-1$ coordinates already give an
+injective map on the span of all such products.
+The last coefficient vanishes for distinct ranks, by
+$\sum_{k=0}^{n-1} i^{2k}j^{2(n-1-k)}=0$ and Wilson's theorem.
+Keeping this last zero coefficient is useful for multiplication.
+
+By Vandermonde on the distinct squares, $V_A$ has a basis whose first
+nonzero terms have orders $0,\ldots,a-1$. Products supply all orders
+$0,\ldots,s-2$. This proves the rank bound. When equality holds,
+projection to $L_{s-1}$ is injective on the product space.
+
+
+\subsection*{Geometric bases in the equality case}
+
+Suppose $s<n$, both sizes are at least two and equality holds. Then
+for units $h,g\in L_n$ and some $z$ of order one,
+\begin{equation*}
+ V_A=h\langle 1,z,\ldots,z^{a-1}\rangle,\qquad
+ V_B=g\langle 1,z,\ldots,z^{b-1}\rangle.                    \tag{1}
+\end{equation*}
+
+First project to $L_{s+1}$. The annihilator of the product has
+dimension two, with functionals $J,H$ of highest coefficient indices
+$s,s-1$ respectively. More explicitly, on the product space both coordinates of
+degrees $s-1,s$ are linear combinations of the first $s-1$ coordinates.
+Subtract these combinations from the respective coordinate functionals.
+This follows by the isomorphism of the product
+onto $L_{s-1}$ under projection. The pairing $J(fg)$ on $L_{s+1}$ is
+perfect by its nonzero antidiagonal and the zeros beyond it.
+Consequently $H(f)=J(zf)$ with $z$ of order one. Both $V_A$ and
+$zV_A$ are orthogonal to $V_B$, so their sum has dimension at most
+$a+1$, hence exactly $a+1$ by the available orders. The same holds
+on exchanging the parts.
+
+In $V_A$ each successive requirement $z^j h\in V_A$, $j=1,\ldots,a-1$,
+costs at most one dimension after the earlier requirements. The new
+obstruction lies in $(V_A+zV_A)/V_A$. Thus there is a nonzero $h$
+with all these powers in $V_A$. To see that no additional dimension is lost at each stage,
+restrict the linear map $h\mapsto z^jh\bmod V_A$ to the previous
+solution space. Its image lies in a line since $z^{j-1}h\in V_A$.
+After $a-1$ steps at least one dimension survives. Our $h$ has order zero, since otherwise
+one of the powers has order $a$, impossible in $V_A$. We get (1)
+in $L_{s+1}$.
+
+Lift these two bases to $f_0,\ldots,f_{a-1}$ and $g_0,\ldots,g_{b-1}$
+in the original spaces. Every equality $f_i g_j=f_{i-1}g_{j+1}$
+with indices in range holds also in $L_n$, by injectivity on products.
+Using $j=0$ or $i=1$ gives (1) with common ratio
+$f_1/f_0=g_1/g_0$.
+
+
+\section{Differential restriction on a geometric basis}
+
+Assume $n\ge8$ and choose a part of size $r+1\ge3$ in (1). Thus
+$2\le r\le n-4$. Use the notation $V_A$ and $h$ for this part. The
+operator
+\begin{equation*}
+ D_0=4t\frac{d^2}{dt^2}+6\frac{d}{dt}
+\end{equation*}
+is well defined on $L_n$, since $D_0(t^n)=2n(2n+1)t^{n-1}=0$.
+Use $D=D_0+t^{n-1}$, where the second term is multiplication.
+Then $D u_i=i^2u_i$. The lowering part supplies all coefficients
+except the last. The last coefficient of $i^2u_i$ is one because
+$i^{2n}=1$ and $(2n-1)!=1$ in $K$.
+
+Put $t=x^2$ and $w=xh(x^2)$. On odd series $x f(x^2)$ ordinary
+second differentiation gives $x(D_0 f)(x^2)$. Define, with derivatives
+in $x$ for this display,
+\begin{equation*}
+ Q=(z')^2,\qquad P=z''+2(w'/w)z',\qquad R=w''/w+t^{n-1}.
+\end{equation*}
+They are even series, well defined through $t^{n-1}$. For example
+the last is $Dh/h$, the first is $4t(dz/dt)^2$, and the middle one
+is $D_0z+8t(dh/dt)(dz/dt)/h$. As $z$ has order one in $t$, each has
+a unique expansion in $1,z,\ldots,z^{n-1}$. Use those representatives.
+Invariance of $V_A$ under $D$ gives, for $0\le j\le r$,
+\begin{equation*}
+ Rz^j+jPz^{j-1}+j(j-1)Qz^{j-2}
+         \in\langle 1,z,\ldots,z^r\rangle,                   \tag{2}
+\end{equation*}
+omitting terms with zero prefactor.
+
+\textbf{Degree bounds.} In fact
+\begin{equation*}
+ \deg R\le2,\qquad \deg P\le3,\qquad \deg Q\le4,\qquad
+ P_3=-2(r-1)Q_4,\quad R_2=r(r-1)Q_4.                       \tag{3}
+\end{equation*}
+Subscripts denote coefficients. The cases $j=0,1,2$ give initial
+bounds $r,r+1,r+2$. For any $3\le l\le r$, take
+$j=r-l+1,r-l+2,r-l+3$. The coefficient at $z^{j+l}$ must vanish,
+since $r+3<n$. Hence
+$R_l+jP_{l+1}+j(j-1)Q_{l+2}$ has three distinct roots. All three
+coefficients vanish. For $l=2$ the two roots $r-1,r$ give (3).
+
+\textbf{Identity.} With primes now denoting derivatives in $z$,
+\begin{equation*}
+ 4QR=2Q P'-Q Q''+P^2-2P Q'+\tfrac34(Q')^2.                 \tag{4}
+\end{equation*}
+Use $d^2z/dx^2=Q'/2$ and
+$(dw/dx)/w=(P-Q'/2)/(2\,dz/dx)$, then differentiate the latter
+in $x$ and add its square. These computations can be made with
+formal series lifts, before truncation. For precision, lifting
+$Q$ from its representative incurs an error of order at least $t^n$,
+which loses at most two orders on differentiating twice in $z$.
+In the term with two derivatives the multiplier $Q$ restores one
+order. First derivatives lose at most one since $z/t$ is a unit.
+The extra term $4Qt^{n-1}$
+from $R$ has order at least $n$. Losing at most one degree
+in $t$ in (4) still gives equality through degree $n-2$ in $z$.
+By (3) the degrees are at most six, so (4) is a polynomial identity.
+
+\textbf{Changing the parameter.} We may work over an algebraic closure.
+Replacing $z$ by $Z=z/(1-u z)$ preserves (1) with $h$ multiplied
+by $(1-u z)^r$ and an analogous change in the other part. The
+polynomial $Q$ changes to $(1+u Z)^4 Q(Z/(1+u Z))$. This follows
+by differentiation and agrees to all coefficients by (3). Thus
+roots of $Q$ can be counted on the projective line, with multiplicity
+$4-\deg Q$ at infinity. Zero is a simple root. If $z=c t+\cdots$,
+then $Q'(0)=4c$ and $P(0)=6c$.
+
+There must be a repeated root. Otherwise put an ordinary nonroot at
+infinity by such a change, so the four roots are simple and finite.
+At each root $\alpha$, (4) forces $P(\alpha)/Q'(\alpha)$ to be
+$1/2$ or $3/2$. In the partial fractions of $(P-Q'/2)/Q$, each
+residue is zero or one, with one at zero. Their sum is the coefficient
+at $1/z$ at infinity, equal by (3) to $-2r$. This is impossible
+since $0<2r+1\le 2r+4<p$.
+
+Put a repeated root at infinity. Now $\deg Q\le2$, so $P_3=R_2=0$.
+The degree-four term of (4) forces $P_2=0$, and (2) at $j=r$
+gives $R_1=0$. Thus for some $\beta,S,\lambda$,
+\begin{equation*}
+ Q=4cz+\beta z^2,\qquad P=6c+S z,\qquad R=\lambda.
+\end{equation*}
+If $\beta=0$, (4) gives $S=\lambda=0$, contrary to the nonzero
+eigenvalues in (2). At the other root $-4c/\beta$ the two choices
+of $P/Q'$ give $S=2\beta$ or $3\beta$. The quadratic coefficient
+in (4) gives $\lambda=(S-\beta)^2/(4\beta)$.
+
+The matrix in (2) is triangular. Its diagonal for $0\le j\le r$ is
+therefore either
+\begin{equation*}
+ \beta(j+1/2)^2\qquad\text{or}\qquad \beta(j+1)^2 .
+\end{equation*}
+These are precisely the rank squares on this part. In particular
+$\beta=d^2$ for some nonzero $d\in K$. The first choice gives a
+terminal segment of $P_{[d]}$, since $[d(j+1/2)]=[d(n-j)]$.
+The second gives an initial segment. The other part uses the same
+$Q$, so if its size is at least three, its segment is at the other
+end by disjointness.
+
+
+\subsection*{The smaller cases}
+
+If the other part has size two in (1), use
+$d^2z/dx^2=2c+\beta z$ through $t^{n-2}$ to get
+\begin{equation*}
+ z=(2c/\beta)(\cosh(dx)-1)\pmod {t^n}.
+\end{equation*}
+Here and below series in $x$ use $t=x^2$ and only factorials below
+$p$. Thus $V_B$ contains a nonzero vector which stays in $V_B$ upon
+multiplication by $\cosh(dx)$. In the basis $u_{[jd]}$, $1\le j\le n$,
+this multiplication has a nonzero entry between each consecutive
+pair and no other off-diagonal entries. Indeed multiply
+$\sinh(jdx)$ by $\cosh(dx)$ and divide by $jdx$. The zeroth term
+at the first end vanishes and $[(n+1)d]=[nd]$ at the last end.
+
+On a path with $n\ge4$, a vector supported on a pair can have its
+image supported on the same pair only if the pair consists of an
+endpoint and its neighbor. If just one coordinate is active, all
+its neighbors must be in the pair. If both are active, adjacent
+coordinates have a private outside neighbor, and two nonadjacent
+coordinates cannot have identical neighbor sets. This proves the
+required description for the smaller part too.
+
+When $a=b=2$, rank three means the four images contain a cycle.
+A four-cycle is impossible. In characteristic two use a primitive
+$p$-th root $\xi$ in an extension field and put $v_i=\xi^i+\xi^{-i}$.
+For parts $\{a,c\},\{b,d\}$ we would have
+$(v_a+v_c)(v_b+v_d)=0$, since $v_i v_j$ is the sum of the two
+$v$ values at the image endpoints, and each occurs twice. But
+the $v_i$ for distinct ranks are distinct, by the quadratic with
+roots $\xi^i,\xi^{-i}$.
+
+After naming the three preimages in a triangle as $ab,ad,cb$,
+choose signs so that the first two meet at $[a+b]$ and the first
+and third at $[a-b]$. The other inputs are then
+$[d]=[2a+b]$ and $[c]=[2b-a]$. For instance the common image endpoint
+$[a+b]$ forces $[d]=[2a+b]$ because the other preimage choice
+would repeat $[b]$. Likewise the second common endpoint forces
+$[c]=[2b-a]$. The remaining equality is
+$[3a+b]=[3b-a]$, giving $b=2a$ or $a=-2b$. Thus the parts, up
+to a common scale and interchange, are $\{[1],[3]\}$ and
+$\{[2],[4]\}$. These are the terminal and initial pairs of $P_2$.
+
+With $s<n$ and $n<8$, the only additional sizes to check are $2,3$
+at $n=6$. For a direct check multiply the pair by a common scale so
+it is $\{1,c\}$. The following are all rank-four cases. They follow
+by trying the four triples from its complement at each $c=2,\ldots,6$
+and are also covered by the verifier.
+
+\begin{center}
+\begin{tabular}{ccc}
+\toprule $c$ & Triple & Path scale\\\midrule
+2 & $4,5,6$ & 1\\
+3 & $2,4,6$ & 2\\
+4 & $2,3,5$ & 5\\
+6 & $2,3,4$ & 6\\\bottomrule
+\end{tabular}
+\end{center}
+
+
+\section{End segments and bridges}
+
+For the converse, scale to $d=1$ in the statement. This multiplies
+both image endpoints by a common unit up to sign. Use ranks $i$ and
+$n-j$ with $1\le i\le a$ and $0\le j<b$. Measured downwards from
+$n$, the image endpoints are
+\begin{equation*}
+ i+j,\qquad \max(j-i,i-j-1).
+\end{equation*}
+All lie in $[0,s-1]$. Each positive index has an edge to a smaller
+index, so the graph is connected there. Its last vertex has degree
+one. There are no other bridges. Start with $a=b=2$, a triangle
+and a tail. Adding a row or column preserves all edges and gives
+the former last vertex a second edge to a smaller index, as well
+as introducing a new last vertex. The graph below the former last
+index was connected, so the two edges now lie on a cycle. Every
+other new edge except the new pendant one joins two old vertices.
+This proves the assertion by induction.
+
+For $s=n$ the rank bound already gives connectivity. If there is a
+bridge, remove its original endpoint from a part of size at least
+three. The smaller rectangle has rank exactly $n-2$, since the
+bridge is gone. It is an equality case of \S{}1--2. The unique unused
+rank is precisely the gap between the two end segments, so putting
+that rank back gives the same description on the full set. Such a
+part of size three or more always exists here, since $n=4$ does
+not give a prime $2n+1$. This proves the rank theorem.
+
+
+\section{Extending prescriptions}
+
+Deleting two edges from a rectangle with $a,b\ge2$ leaves rank at
+least $s-2$. If the original rank is at least $s$ this is immediate.
+Otherwise at most one edge was a bridge. Remove a nonbridge first.
+
+Let $F$ consist of two prescribed edges. Consider the two graphic
+matroids, before and after the edge permutation, contracting $F$
+in each. Contraction is valid since the two edges are independent
+in both. By Edmonds' matroid intersection theorem~\cite{edm}
+it suffices that for every partition of $A\cup B$ into $k$ blocks
+keeping the ends of each edge in $F$ together, we have
+\begin{equation*}
+ r_\Phi(F\cup E_{\rm cross})\ \ge\ |F|+k-1,                 \tag{5}
+\end{equation*}
+where $E_{\rm cross}$ comprises all original rectangle edges between
+blocks. Indeed for any subset $U$ of the remaining edges, take the
+components of $F\cup U$ as blocks. Its contracted original rank
+is $s-k-|F|$. The complement of $U$ among the remaining edges
+contains $E_{\rm cross}$, giving contracted image rank at least
+$k-1$. This is the required rank sum $s-1-|F|$.
+
+\par\noindent$\bullet$ If the edges are adjacent, take their three endpoints and one
+  vertex per other block. All edges of the rectangle on these
+  $k+2$ vertices are available in (5), which suffices. This argument
+  works for any prescribed star, since its image lies on a path.
+\par\noindent$\bullet$ If they are disjoint in different blocks, take their four endpoints
+  and one vertex per other block. Again we have the full rectangle
+  on $k+2$ vertices.
+\par\noindent$\bullet$ If disjoint in the same block, the four endpoints and one vertex
+  per other block give $k+3$ vertices. Their rectangle is missing at
+  most two edges, so the deletion bound gives rank at least $k+1$.
+
+For later use the same test is necessary for any prescribed
+forest $F$ with acyclic image. A spanning tree extending it must
+use at least $k-1$ crossing edges. They and $F$ must be independent
+in the image. Sufficiency follows from the same contraction argument,
+whose rank subtraction uses only that $F$ is independent in both
+matroids.
+
+This proves the prescription theorem. The limit of two arbitrary
+edges cannot be increased. Take $n\ge5$, $A=\{1,2\}$,
+$B=\{3,\ldots,n\}$, and prescribe
+\begin{equation*}
+ (1,3),\quad (1,4),\quad (2,4).
+\end{equation*}
+These are a path. Their images $(2,4),(3,5),(2,[6])$ are a forest.
+In a spanning image the vertex $1$ requires the edge from $(2,3)$.
+Adding that edge creates a cycle in the original graph.
+
+
+
+\section{Three disjoint edges}
+
+
+In the notation of the rectangle theorem, let $F$ consist of three
+vertex-disjoint edges of the rectangle. They extend to a spanning tree
+of the rectangle whose image is a forest \textbf{if and only if} their images
+are acyclic. In particular at full order the image is a tree.
+This leaves the shape free. The earlier three-edge counterexample is a
+path, so the matching hypothesis matters.
+
+Necessity is immediate. Assume acyclicity and contract $F$ in both
+matroids as in the proof of (5). For every partition into $k$ blocks
+keeping prescribed pairs together, we need image rank at least $k+2$
+on the prescribed and crossing edges. If the three pairs occupy
+three blocks, use all six ends and a representative of every other
+block. The full rectangle on $k+3$ vertices is available. If they
+occupy two blocks, take the same selection, now of size $k+4$.
+Only the two unprescribed edges between the two pairs in one block
+can be absent. The two-deletion bound gives $k+2$.
+
+Now all pairs are in a single block. For $k=1$ the hypothesis suffices.
+Select their six ends and one representative from each other block.
+Write $X,Y$ for the sets of representatives on the two sides,
+and $A_0,B_0$ for the two triples of ends. Suppose, exchanging
+sides if necessary, that $|Y|\ge2$. The full rectangle
+$(A_0\cup X)\times Y$ has order $s'=k+2\le n-3$. If its rank exceeds
+$s'-1$ we are done. Otherwise its two parts are opposite end segments
+of a scaled path. Normalize the scale to one. Write $a',b'$ for the
+sizes of the initial and terminal segments respectively. Its image is
+connected on $[n-s'+1,n]$ and has no other incident vertices.
+
+The innermost rank of the segment $A_0\cup X$ has an available edge
+to some member of $B_0$, by the matching if in $A_0$ and by crossing
+otherwise. The latter rank lies in the gap $[a'+1,n-b']$. Its ordinary
+distance from the innermost rank ($a'$ or $n-b'+1$) is at most
+$n-s'$. Thus the new image edge meets a previously isolated vertex
+and increases rank.
+
+There remain one representative, or two on opposite sides. In the
+first case the available graph on the selected vertices is a three-edge
+star plus the matching. In the second it is two four-edge stars sharing
+their central edge plus the matching. There are respectively six and
+ten edges. A simple graph of rank $r$ has at most $\binom{r+1}2$ edges,
+with equality only for a clique plus isolates, by summing over components.
+So failure would force an image clique on four or five vertices.
+
+Choose a star center $u$ among the representatives. Its edges map to
+a subpath of $P_{[2u]}$ spanning the clique, since the star image is
+a subgraph of this path and has one fewer edge than the clique has
+vertices. Each chord of step $j$ along this subpath pulls back to
+an edge incident to $[ju]$, by taking the half-difference of signed
+multiples of $2u$. In the four-vertex clique the two step-two chords
+would therefore pull back to adjacent matching edges. In the five-vertex
+clique the three step-two chords and the two step-three chords force
+two different vertices $[2u],[3u]$ of degree at least two after deleting
+the first star. They differ from each other and from $u$ since $p\ge17$.
+Only the second center can have such degree. These contradictions
+finish the matroid intersection proof.
+
+The direct search finds witnesses for all 52 and 14,544 admissible
+matching prescriptions at orders 6 and 8 respectively, counting
+rectangles up to exchange of sides. It builds both forests directly.
+
+
+
+\section{Connected prescriptions}
+
+Suppose a nonempty prescribed tree $F$ on $U\cup V$ has acyclic image,
+where $U\subseteq A$ and $V\subseteq B$. For $X\subseteq A\setminus U$
+and $Y\subseteq B\setminus V$ put
+\begin{equation*}
+ H(X,Y)=F\cup (U\times Y)\cup(X\times V)\cup(X\times Y).
+\end{equation*}
+Here and below $F$ denotes the set of its edges in expressions
+involving unions or cardinalities. A sufficient test for extension is that for every such $X,Y$
+\begin{equation*}
+ r_\Phi(H(X,Y))\ge |F|+|X|+|Y|. \tag{6}
+\end{equation*}
+In a partition as in (5), the entire prescribed tree lies in one
+block. Choose a representative of every other block, putting the
+representatives into $X$ or $Y$ according to their side. All the
+listed unprescribed edges cross, giving (5).
+
+If $V=B$ the test is exact. Each remaining vertex lies on side $A$
+and any tree extending $F$ attaches it by a single edge to $B$,
+since two such edges would close a cycle through $F$. Thus the
+edges used for any subset $X$ give the required rank. This is
+also Rado's independent transversal criterion~\cite{rado} after
+contracting the image of $F$. The case $U=A$ is symmetric.
+
+\textbf{Why necessity can fail.} At $p=13$ take $A=\{1,2,3\}$,
+$B=\{4,5,6\}$ and $F=\{(1,4),(1,6),(2,6)\}$. Its image spans
+$\{3,4,5,6\}$ connectedly. With $X$ empty and $Y=\{5\}$, the
+two new images are $(4,6),(3,6)$, so there is no rank increase.
+Nevertheless adding $(3,4),(3,5)$ works. Their images are
+$(1,6),(2,5)$. The extra vertex on the other side allows the
+connection that the test disallows.
+
+
+\subsection*{A star with one extra edge}
+
+Fix $u,v\in A$ distinct and $j\in B$, with $|B|\ge2$. Prescribe
+all edges at $u$ together with $vj$. Assume their images are acyclic.
+Then extension fails exactly when there are a scale $d$ and a set
+$C\subseteq A\setminus\{v\}$ containing $u$, $|C|\ge2$, such that
+the following two conditions hold.
+
+\par\noindent(1) $C,B$ are opposite end segments of $P_d$.
+\par\noindent(2) Both endpoints of $\Phi(vj)$ belong to the \textbf{last}
+$|C|+|B|$ vertices of $P_d$ in the order starting at $[d]$.
+
+Indeed in (6) take $C=\{u\}\cup X$. For empty $X$ independence was
+assumed. Otherwise the rectangle $C\times B$ has order $s'<n$ and
+rank at least $s'-1$, while (6) requires $s'$. Thus it fails precisely
+when equality holds and the extra edge is spanned. By the rank theorem
+and the scaled description in Section 3 its only nonsingleton image
+component is exactly the terminal segment in condition 2. This proves
+both directions and gives a search over scales, ends and segment sizes
+instead of all subsets.
+
+\part*{II. Prescribing degrees}
+
+Let $A,B$ be fixed sets of $a,b\ge1$ names, and put $m=a+b-1$.
+A possible degree list on $A$ consists of positive entries summing to
+$m$. The entries are indexed by the \textbf{individual vertices}.
+The two sides have equally many lists,
+\begin{equation*}
+ M=\binom{m-1}{a-1}=\binom{m-1}{b-1}.
+\end{equation*}
+
+\textbf{Pairing theorem.} In each of the following settings there is a
+bijection of the lists on $A$ with those on $B$ such that every paired
+combination occurs on a spanning tree of the complete bipartite graph
+with the indicated property.
+
+\par\noindent(1) For $p=2n+1$ prime, put $A,B$ on arbitrary disjoint sets of ranks
+   in $1,\ldots,n$. Require the images of the edges under
+   $\Phi(ij)=\{[i-j],[i+j]\}$ to be a forest, where brackets fold
+   up to sign modulo $p$.
+\par\noindent(2) Assign field elements to the names, distinct within each side.
+   The characteristic is zero or at least $m$. Require distinct edge
+   sums, or equivalently distinct differences directed from one part
+   to the other, by negating one part in the sum version.
+\par\noindent(3) Put the names of $A$ at $0,\ldots,a-1$ and those of $B$ at
+   $a,\ldots,m$. Require an ordinary graceful labeling. This follows
+   from the second setting because the directed differences are positive
+   and at most $m$. In this case a monotone path through the rectangular
+   array of differences also gives a direct pairing.
+
+In particular one entire side of degrees can be prescribed in the
+circular construction, on any full bipartition
+of the rank set. This statement and the
+two-edge prescription impose different
+conditions. No simultaneous prescription is assumed. The tree shape
+is still free. Even prescribed degrees on \textbf{both} sides together
+cannot generally be required. For example in setting 3 with
+$a=b=3$, giving degree three to the middle rank on both sides
+forces the two stars at $1$ and $4$, missing length five.
+
+
+\section{An identity for products of truncated polynomials}
+
+Work over any field in $K[t]/(t^m)$. Use vectors
+$u_i$ for $i\in A$ and $v_j$ for $j\in B$, viewed as polynomials
+in this ring. Let $U_0$ be the square matrix of the coefficients
+of $u_i$ in degrees $0,\ldots,a-1$, with the vectors as columns.
+Use $V_0$ for the corresponding first $b$ coefficients of the $v_j$.
+For each edge $ij$ take the vector $u_i v_j$.
+
+Use variables $x_i,y_j$. For each spanning tree $H$ take its
+oriented incidence determinant $\tau(H)$ deleting a fixed vertex,
+with edges directed from $A$ to $B$ and the edges indexing rows.
+Use the same edge order in the determinant of their product vectors.
+Form
+\begin{equation*}
+ P(x,y)=\sum_H \tau(H)\det[(u_i v_j)_{ij\in H}]
+       \prod_{i\in A} x_i^{\deg_H i-1}
+       \prod_{j\in B} y_j^{\deg_H j-1}.
+\end{equation*}
+Here the product vectors are rows in increasing coefficient
+order and the corresponding edge order is used for the incidence
+rows. The two signs change together under a row permutation. The matrix
+$C$ of coefficients of $P$ has the $M$ monomials of degree $b-1$
+in $x$ indexing its rows, and those of degree $a-1$ in $y$
+indexing its columns.
+
+\textbf{Identity.} Up to the overall choice of sign from the orderings,
+\begin{equation*}
+ \det C=\pm(\det U_0)^{\binom m a}(\det V_0)^{\binom m b}.     \tag{7}
+\end{equation*}
+In particular, when these initial coefficient matrices are invertible,
+the determinant expansion gives the pairing theorem for the condition
+that the $m$ product vectors are independent. In each selected nonzero
+entry at least one tree term is nonzero.
+
+
+\subsection*{Proof of (7)}
+
+Write $f=\sum_i x_i u_i$ and $g=\sum_j y_j v_j$.
+By Cauchy--Binet, deleting the column at vertex $i_0\in A$ gives
+\begin{equation*}
+ x_{i_0} P(x,y)=
+ \pm\det[\, (u_i g)_{i\ne i_0},\, (f v_j)_{j\in B}\,].        \tag{8}
+\end{equation*}
+Indeed, weight each product vector by $x_i y_j$ and multiply by the
+reduced incidence matrix. The incidence minors are zero off spanning
+trees. Factor the variables out of the remaining vertex columns.
+For example before factoring, the column for vertex $i$
+on the first side is $-x_i u_i\sum_j y_jv_j$ and the column
+for $j$ on the second side is $y_jv_j\sum_i x_i u_i$.
+The sum over trees before division contains the factor
+$\prod_i x_i\prod_j y_j$. Exactly the factor $x_{i_0}$ survives
+on the left after division. The same reasoning works upon deleting
+a vertex of $B$.
+
+Under changes of the two vector lists by invertible matrices $S,T$
+on the right, $P$ becomes
+\begin{equation*}
+ (\det S)(\det T) P(Sx,Ty).
+\end{equation*}
+For example, this follows directly by applying the maximal-minor
+transformation to the full matrix with columns $(u_i g),(-f v_j)$.
+Its signed minors are $(x,y)$ times a common signed $P$ by (8).
+For right multiplication by $\operatorname{diag}(S,T)$ the minor
+vector transforms by the determinant times the inverse matrix,
+by cofactor expansion. In detail, if $W$ is the rectangular matrix of all columns
+and $c(W)$ is the signed column of its maximal minors, expansion of
+a determinant with one extra row gives
+$c(WD)=\det(D)D^{-1}c(W)$ for invertible $D$. Apply this with
+$D=\operatorname{diag}(S,T)$ and $W$ evaluated at $(Sx,Ty)$.
+The input variable changes cancel that inverse.
+
+The determinant of substitution by $S$ on degree $b-1$ monomials is
+$(\det S)^{(b-1)M/a}$. Triangularize over an algebraic closure and
+multiply the diagonal monomials, in which every variable has the same
+total exponent. Thus $\det C$ scales by the powers in (7), since
+$M+(b-1)M/a=\binom m a$ and similarly on the other side.
+It suffices to treat the case of identity initial matrices. Singular
+cases then follow as polynomial identities over an infinite extension
+or by using indeterminate entries first.
+
+Number each side from zero in these bases. A product at $ij$ starts
+with $t^{i+j}$, taking zero if this is out of range. A nonzero
+tree determinant on excess-degree indices $\alpha,\beta$ requires
+\begin{equation*}
+ \sum_i i\alpha_i+\sum_j j\beta_j
+ \ \le\ \binom m2-\binom a2-\binom b2=(a-1)(b-1).
+\end{equation*}
+This compares the sum of the initial orders with the sum of all
+coefficient indices in a determinant term. At equality the answer
+depends only on the initial terms. In any determinant term for $C$
+itself, the total of the left sides equals $M(a-1)(b-1)$ by
+symmetry of the monomial lists. Therefore equality is required
+entry by entry. We can replace all $u_i,v_j$ by $t^i,t^j$.
+
+For these pure powers put $r=a-1$, $l=b-1$. Formula (8), omitting the
+column at $i_0=r$, is the determinant of
+\begin{equation*}
+ g,tg,\ldots,t^{r-1}g,\quad f,tf,\ldots,t^{l}f .
+\end{equation*}
+No products are truncated here. Expanding in the last degree removes
+the last column and its coefficient $x_r$. This leaves the Sylvester
+determinant of $f,g$, up to sign. Its coefficient matrix has determinant
+$\pm1$ over the integers. To see this, set $x_r=1$ and write
+$f(t)=\prod_{k=1}^r(t-z_k)$ in new indeterminates. The determinant now
+equals $\pm\prod_k g(z_k)$, by reduction modulo the monic $f$ followed
+by evaluation at its roots. The coefficients in $y$ are up to sign
+the monomial symmetric polynomials for all partitions in an
+$r$ by $l$ rectangle. They are a basis over the integers of symmetric
+polynomials of individual degrees at most $l$.
+
+The $x$ monomials become, up to sign, products of at most $l$
+elementary symmetric polynomials. These form another integral basis
+of the same space. In lexicographic order their distinct leading
+partitions are the conjugates of the lists of factor indices, with
+leading coefficient one. This triangular change proves the claim
+and (7), including over fields of positive characteristic by reduction.
+The empty list cases have determinant one up to sign.
+
+
+\section{Specializations and a direct formula}
+
+In the first setting take the $u_i,v_j$ of
+Part I, keeping
+only the first $m$ coefficients. Both initial matrices are invertible
+by Vandermonde on the rank squares. Independence after truncation
+implies independence in the full space, hence a forest in the image.
+In the second setting take the truncated exponentials
+$\sum_{k<m} c^k t^k/k!$ at a field element $c$. The product is the
+corresponding vector at the sum. All factorials are units and
+Vandermonde again applies.
+
+For a direct proof of the one-side conclusion in the applications,
+choose the $y_j$ so $g$ starts at degree $b-1$, with all $y_j\ne0$
+by interpolation. Delete a $B$ column in (8). The $a$ columns
+$u_i g$ span exactly the last $a$ degrees. On the first $b-1$ degrees
+the remaining columns are the projections of $b-1$ elements $v_j$
+multiplied by $f$. Those projections are a basis, and multiplication
+by $f$ is triangular with diagonal $\sum x_i$. Thus $P(x,y)$ at this
+choice is a nonzero constant times $(\sum_i x_i)^{b-1}$, with every
+coefficient nonzero under the stated characteristic conditions.
+This last argument alone does not give the bijection.
+
+
+\subsection*{Further consequences of the determinant}
+
+The signed identity also works over any commutative ring with identity.
+Fix the orderings once. Both sides of (7) are polynomials with integer
+coefficients in the input coefficients and agree over the rational
+function field of characteristic zero. The same sign therefore works
+after every specialization. If both initial determinants are units,
+$C$ is invertible. Reducing modulo any fixed maximal ideal gives
+a pairing with each selected tree determinant nonzero modulo that ideal.
+Over a local ring the selected determinants are then units themselves.
+This does not require the factorial denominators of the exponential
+specialization.
+
+For example, on separated integer intervals the initial matrices
+of $(1+t)^i$ for $0\le i<a$ and $(1+t)^j$ for $0\le j<b$ are
+unit triangular. Their products carry the indices $i+j$. The
+matrix of product coefficients is unimodular exactly for a complete
+set of different indices, since the indices lie in $[0,m-1]$.
+Reversing the low ranks turns these into differences $1+i+j$.
+This proves unimodularity of the entire pairing matrix over the
+integers in this normalization, a stronger certificate than just a
+permutation in its support.
+
+
+\part*{III. A fixed tree}
+
+\section{A certificate for a prescribed shape}
+
+Return to $p=2n+1$ prime and now set $m=n-1$. Fix a tree $T$ of order $n$ and a bijection $f$ onto $1,\ldots,n$. Denote the image graph by $R_f$. Work in $\mathbb F_p$. Define
+\begin{equation*}
+ w_a=\frac{1}{(2a+1)!},\qquad
+ F_k(x,y)=\sum_{a+b=k}w_aw_b x^a y^b.
+\end{equation*}
+\begin{equation*}
+ P_T(X)=\det\big(F_k(X_v,X_u)\big)_{vu\in E(T),\ 0\le k<m}.
+\end{equation*}
+Fix an order on the rows. For $X_v=f(v)^2$,
+\begin{equation*}
+ P_T(X)\ne0\quad\Longleftrightarrow\quad R_f\text{ is a tree}.          \tag{9}
+\end{equation*}
+In fact
+\begin{equation*}
+ F_k(i^2,j^2)=
+ \frac{S^{2k+2}-D^{2k+2}}{2ij(2k+2)!}.
+\end{equation*}
+Expand $(i+j)^{2k+2}-(i-j)^{2k+2}$. The denominator is nonzero and
+the even powers are unchanged by folding. The $n$ points
+$(t^2,t^4,\ldots,t^{2m})$ for $1\le t\le n$ are affinely independent
+by Vandermonde, since the squares are distinct. Thus the row and
+column rescalings leave exactly the independence test on the $m$
+incidence vectors of $R_f$. This proves (9).
+
+The $n$ rank squares are the roots of $x^n-1$. There is an additional
+relation in this characteristic,
+\begin{equation*}
+ w_aw_{m-a}=1,\qquad
+ F_m(x,y)=\frac{x^n-y^n}{x-y},\qquad
+ F_{m-j}(x,y)=\big(4x\partial_x^2+6\partial_x\big)^j F_m(x,y).
+\end{equation*}
+The first equality follows from Wilson's theorem since the complementary
+factorial to $(2a+1)!$ is $(p-1-(2a+1))!$. The lowering operator takes
+$w_ax^a$ to $w_{a-1}x^{a-1}$ for $a>0$ and kills constants. This also
+makes clear why using the extra column $F_m$ directly fails on every
+distinct pair of rank squares.
+
+
+\section{Alternation and a root test}
+
+Put $\Delta(X)=\prod_{i<j}(X_j-X_i)$, and let $\operatorname{Alt}$
+be the sum over permutations of the variables with their signs.
+For any homogeneous polynomial $g$ of degree $m$,
+\begin{equation*}
+ \operatorname{Alt}(gP_T)=C(g)\Delta.
+\end{equation*}
+This follows by divisibility and total degree. A nonzero $C(g)$
+suffices for a connected $R_f$ by substituting the rank squares.
+A nonzero certificate also permits prescribing \textbf{one} rank at
+\textbf{one} specified vertex. Multiply the squares by a common nonzero
+square to obtain that value, using homogeneity in (9).
+
+Choose a root $r$. Order all nonroot vertices in any way, put $r$
+last and order rows by the corresponding nonroot child. With
+$g=X_r^m$, write $C_r=C(g)$. Then
+\begin{equation*}
+ \operatorname{Alt}_{V-\{r\}}\big(P_T|_{X_r=0}\big)
+       =C_r\Delta(X_{V-\{r\}}).
+\end{equation*}
+Indeed, in the coefficient of the powers $0,1,\ldots,m$ in the full
+alternation, the power $m$ from $g$ must go to the last variable.
+The remaining exponents come from $P_T$ with zero at $r$. The
+simultaneous use of the same child order in the determinant and
+alternation makes $C_r$ independent of that order. The zero here is
+only for coefficient extraction. It is not a vertex at rank zero.
+
+For a star rooted at its center, $C_r=m!\prod_{k<m}w_k\ne0$, by
+factoring the columns of the Vandermonde on the leaves. An arbitrary
+root need not succeed. For edges $01,12,03,04$ and $p=11$ the root
+values in vertex order are $2,9,0,2,2$.
+
+
+\section{Computing the scalar by subtrees}
+
+In a determinant term give each edge a different column index
+$k\in[0,m-1]$ and split $k$ between its ends as $a+b=k$ with
+weight $w_aw_b$. At each vertex sum all received powers. We retain
+only terms having root sum zero and all other sums distinct in
+$[0,m-1]$. The sign is the product of the signs of the column
+permutation and the nonroot sum permutation.
+
+For a rooted subtree \textbf{including its incoming edge}, keep two sets
+$I,J$ of equal size recording the used columns and the vertex sums
+inside the subtree. The power delivered across that edge to its outside
+parent is exactly
+\begin{equation*}
+ d=\sum I-\sum J.
+\end{equation*}
+No additional index is required. Multiply child tables using disjoint
+unions of each set. On concatenating entries $(I,J)$ and $(K,L)$
+use sign $(-1)^{\operatorname{inv}(I,K)+\operatorname{inv}(J,L)}$,
+where $\operatorname{inv}(I,K)$ counts pairs in $I\times K$ with
+first index larger. Start with the empty entry of value one.
+
+For the resulting table at a new nonroot vertex put $t=\sum I-\sum J$.
+Choose an unused column $k$ and unused vertex sum $b$ with
+$0\le b-t\le k$. Prepend $\{k\},\{b\}$ using the same shuffle signs
+and multiply by $w_{b-t}w_{k-b+t}$. The new delivery is $k-b+t$.
+Require delivery zero if the parent is the root. At the root just
+multiply the child tables. The full entry is $C_r$. For instance, on a leaf the incoming column $k$ can leave
+power $b$ at the leaf for each $0\le b\le k$, delivering the
+remaining $k-b$ to the parent. For two child entries, all cross
+inversions depend only on their index sets. Thus summing coefficients
+before combining children preserves both signs. The use of two
+shuffle signs also makes the result independent of the order of the
+children. These rules
+include every retained term once by the unique decomposition into
+child subtrees and the incoming split.
+
+
+\section{The extra constraint for ordinary lengths}
+
+For an order $f$, sort its lengths as $d_1\le\cdots\le d_m$. The
+following two conditions on the \textbf{same order} are equivalent together
+to gracefulness, after subtracting one from the ranks:
+\begin{equation*}
+ P_T(f^2)\ne0,\qquad d_j\ge j\quad(1\le j\le m).
+\end{equation*}
+Indeed if $R_f$ is a tree, root it at $n$. Each $D$ is at most the
+child rank of its edge, and the child ranks are exactly $1,\ldots,m$.
+Thus $d_j\le j$ for all $j$. Conversely an ordinary graceful order
+makes $R_f$ an increasing tree, by the outdegrees from $D$ to $S$.
+
+The lower inequalities separately are always feasible, even with a
+specified extreme edge. Start with that edge at $1,n$. Grow a connected
+subtree one vertex at a time, keeping each bipartition class in a block
+growing inwards from its own end. When adding the $k$-th edge, the new
+vertex and its old neighbor have total distance from their own ends
+at most $k-1$, so their distance is at least $m+1-k$. This proves the
+lower inequalities. The claim that the two sets of orders intersect
+is still the original problem.
+
+
+\section{Computational checks}
+The proof uses one small enumeration, the four rows in Section 2.
+The remaining tests give independent checks on the claims. The
+repository includes the scripts, generator and exact small sample.
+
+\paragraph{Rank and extension.}
+Direct graph enumeration through $n=11$ tested 84,591 rectangles
+with both sides of size at least two up to interchange, including
+1,958 equality cases and 756 with a bridge. Through $n=8$ the tests
+covered 15,904 pairs of deletions from tight rectangles, 77,637
+two-edge prescriptions and 14,596 acyclic three-edge matching
+prescriptions. A separate calculation checked 466 eigenvectors and
+756 instances of the differential identity. Through $n=6$ we compared
+(6) against all common-tree completions of 8,072 nonempty connected
+prescriptions with acyclic image. There were 12 extendible prescriptions
+missed by (6), all with vertices left on both sides. The star test with the center on the first side was
+also compared with direct enumeration.
+
+\paragraph{Degree lists.}
+Direct enumeration gave 68,180 spanning-tree terms over 168 random
+inputs in characteristics $2,3,101$ and 28 interval inputs. Of the
+random inputs 72 were singular. We checked another 20,922 tree terms
+on 54 circular inputs.
+
+\paragraph{Prescribed shapes.}
+For each of 12 sample trees, full alternation gave the same root
+coefficients as the subtree computation, covering 64 roots and 45,008
+rank permutations. There were 9,576 connected images and 526 graceful
+orders. The determinant criterion also passed 1,800 random tests
+through order 26. The optional shape generator enumerates unordered
+multisets of branches at a unique centroid, or unordered pairs of
+rooted halves at two centroids. These cases are disjoint since in
+the first every branch has size strictly less than half. At the
+admissible orders $2,3,5,6,8,9,11$ the root test found a nonzero
+coefficient for every one of the $316$ shapes in total. General
+nonvanishing and a simultaneous solution of the two requirements
+for ordinary gracefulness remain open in this approach.
+
+\section*{Proof status and contributions}
+Akram Younso directed the project. AI agents developed the mathematical
+arguments, wrote the exposition and implemented the checks. No independent
+human verification is claimed. The proofs above are mathematical arguments.
+The accompanying Lean file checks the square of the edge permutation, the end-segment descent, the order-six table and rank arithmetic. It does not formalize matroid intersection, differential rigidity or the determinant proof. The executable experiments test finite instances.
+\begin{thebibliography}{99}
+
+\bibitem{post} A. Postnikov. \href{https://arxiv.org/abs/math/0507163}{Permutohedra, associahedra, and beyond}, 2009.
+\bibitem{vosper} C. Bachoc, O. Serra and G. Z\'emor. \href{https://www.math.u-bordeaux.fr/~cbachocb/articles/Vosper.pdf}{An analogue of Vosper's theorem for extension fields}.
+\bibitem{signed} A. Younso (project director). \href{https://hexagonmath.org/2612.01472v1}{A forced signed modular extension at a prescribed leaf parent}. Hexagon 2612.01472, 2026.
+\bibitem{edm} J. Edmonds. Matroid intersection, in \emph{Discrete Optimization I}, 1979. See also M. Goemans, \href{https://ocw.mit.edu/courses/18-997-topics-in-combinatorial-optimization-spring-2004/e987389ab7a39eac57490805adcec8bc_co_lec11.pdf}{MIT lecture notes on matroid intersection}.
+\bibitem{rado} R. Rado. \href{https://doi.org/10.1093/qmath/os-13.1.83}{A theorem on independence relations}. Quarterly Journal of Mathematics 13 (1942), 83--89.
+
+\end{thebibliography}
+\section*{Research support}
+We welcome support for continued mathematical research, especially
+access to computational resources for proof search, independent
+verification and formalization. Interested laboratories can contact
+the project director at the address above.
+\end{document}
