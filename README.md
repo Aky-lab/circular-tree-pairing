@@ -24,17 +24,17 @@ The Python tests include a direct calculation on the supplied 12 small fixtures 
 ./roots.ps1
 ```
 
-Order 14 is an optional longer run with `./roots.ps1 -Extended`. It is outside the numerical claims made in this draft.
+Order 14 is an optional longer run with `./roots.ps1 -Extended`. It is outside the numerical claims made in this version.
 
 ## Scope of verification
 
 Folded endpoint bounds, the square of the permutation, doubled-rank injectivity, the end-segment formulas, the order-six enumeration, numerical rank budgets and the residue contradiction are checked. The algebraic and matroid arguments remain written proofs. Each exported theorem has an axiom report. No claim of full formalization or independent human review is made.
 
-[Proof audit and literature boundaries](AUDIT.md) gives the checks behind this draft.
+[Proof audit and literature boundaries](AUDIT.md) gives the checks behind this version.
 
 ## Contact
 
-Akram Younso directed this project. AI agents developed the proofs, implementation and exposition. This is a private working manuscript.
+Akram Younso directed this project. AI agents developed the proofs, implementation and exposition. The [version 1.0 archive](https://github.com/Aky-lab/circular-tree-pairing/releases/tag/v1.0) includes the verification files. The manuscript and TeX source are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Research support
 

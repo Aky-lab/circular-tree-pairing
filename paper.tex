@@ -4,14 +4,14 @@
 \definecolor{ink}{HTML}{174965}
 \usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
 \usepackage{fancyhdr}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Circular images and degree lists}\fancyhead[R]{\small Private draft \quad 1.0}\fancyfoot[C]{\thepage}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Circular images and degree lists}\fancyhead[R]{\small Preprint \quad 1.0}\fancyfoot[C]{\thepage}
 \setlength{\emergencystretch}{2em}
 \setlength{\parskip}{3pt}
 \setcounter{tocdepth}{1}
 \allowdisplaybreaks
 \title{\color{ink}\bfseries Spanning trees with prescribed edges or degrees under a circular edge permutation}
 \author{Akram Younso\\{\small Project director and contact}\\{\small\href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}}}
-\date{15 December 2026}
+\date{16 December 2026}
 \widowpenalty=10000
 \clubpenalty=10000
 \begin{document}
@@ -951,10 +951,15 @@ Akram Younso directed the project. AI agents developed the mathematical
 arguments, wrote the exposition and implemented the checks. No independent
 human verification is claimed. The proofs above are mathematical arguments.
 The accompanying Lean file checks the square of the edge permutation, the end-segment descent, the order-six table and rank arithmetic. It does not formalize matroid intersection, differential rigidity or the determinant proof. The executable experiments test finite instances.
+\paragraph{Reproducibility.}
+The \href{https://github.com/Aky-lab/circular-tree-pairing/releases/tag/v1.0}{archived computational supplement, version 1.0},
+contains the verification scripts, instructions and scoped formal checks.
+The manuscript and TeX source are licensed under
+\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.
 \begin{thebibliography}{99}
 
 \bibitem{post} A. Postnikov. \href{https://arxiv.org/abs/math/0507163}{Permutohedra, associahedra, and beyond}, 2009.
-\bibitem{vosper} C. Bachoc, O. Serra and G. Z\'emor. \href{https://www.math.u-bordeaux.fr/~cbachocb/articles/Vosper.pdf}{An analogue of Vosper's theorem for extension fields}.
+\bibitem{vosper} C. Bachoc, O. Serra and G. Z\'emor. \href{https://doi.org/10.1017/S0305004117000044}{An analogue of Vosper's theorem for extension fields}. Mathematical Proceedings of the Cambridge Philosophical Society 163(3) (2017), 423--452.
 \bibitem{signed} A. Younso (project director). \href{https://hexagonmath.org/2612.01472v1}{A forced signed modular extension at a prescribed leaf parent}. Hexagon 2612.01472, 2026.
 \bibitem{edm} J. Edmonds. Matroid intersection, in \emph{Discrete Optimization I}, 1979. See also M. Goemans, \href{https://ocw.mit.edu/courses/18-997-topics-in-combinatorial-optimization-spring-2004/e987389ab7a39eac57490805adcec8bc_co_lec11.pdf}{MIT lecture notes on matroid intersection}.
 \bibitem{rado} R. Rado. \href{https://doi.org/10.1093/qmath/os-13.1.83}{A theorem on independence relations}. Quarterly Journal of Mathematics 13 (1942), 83--89.
